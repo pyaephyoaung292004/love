@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For kzk</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>My Baby</h1>
+            <p>Special place for you</p>
+            <nav>
+                <a href="#" class="nav-link active" data-section="section1">Love Zone</a>
+                <a href="#" class="nav-link" data-section="section2">Music</a>
+                <a href="#" class="nav-link" data-section="section3">Gallery</a>
+                <a href="#" class="nav-link" data-section="section4">Note</a>
+            </nav>
+        </header>
+
+        <main>
+            <section id="section1" class="content-section active">
+                <h2>I Love You</h2>
+                <p id="hidden-text">Sometimes, words seem so small compared to what I feel for you, but I’ll try my
+                    best to capture the love that fills my heart whenever I think of you. You’re not only my girlfriend
+                    but also my partner, my inspiration, and my constant. Every day, I find more reasons to appreciate
+                    you, admire you, and, most importantly, love you even more.
+
+                    When I say “I love you,” I mean that I see everything beautiful in you your kindness, your dreams,
+                    and even your unique quirks. I love how thoughtful you are, how you push yourself despite your
+                    struggles, and how you constantly strive to be your best. You remind me of the strength and
+                    resilience it takes to face challenges head on, and I’m so proud of you for everything you
+                    accomplish, even if you can’t always see it yourself.</p>
+                <button class="btn1" onclick="toggleText()">Love You Too</button>
+            </section>
+
+            <section id="section2" class="content-section hidden">
+                <div class="playlist-header">
+                    <h3>Reminder Song For You</h3>
+                </div>
+                <div class="song-list">
+                    <div class="song-item">
+                        <div class="song-detail">
+                            Message In A Bottle
+                        </div>
+                        <div class="play-button" onclick="togglePlay('audio1')" data-audio-id="audio1"></div>
+                        <audio id="audio1" class="song-audio" loop>
+                            <source src="Taylor Swift-Better Man (Taylor's Version) (From The Vault).mp3">
+                        </audio>
+                    </div>
+
+
+
+                    <div class="song-item">
+                        <div class="song-detail">
+                            BIRDS OF A FEATHER
+                        </div>
+                        <div class="play-button" onclick="togglePlay('audio2')" data-audio-id="audio2"></div>
+                        <audio id="audio2" class="song-audio" loop>
+                            <source src="BIRDS OF A FEATHER-aicover.mp3">
+                        </audio>
+                    </div>
+
+
+                    <div class="song-item">
+                        <div class="song-detail">
+                            We Don't Talk Anymore
+                        </div>
+                        <div class="play-button" onclick="togglePlay('audio3')" data-audio-id="audio3"></div>
+                        <audio id="audio3" class="song-audio" loop>
+                            <source src="Charlie Puth- We Don't Talk Anymore (Remix).mp3">
+                        </audio>
+                    </div>
+
+
+                    <div class="song-item">
+                        <div class="song-detail">
+                            Say You Won't Let Go
+                        </div>
+                        <div class="play-button" onclick="togglePlay('audio4')" data-audio-id="audio4"></div>
+                        <audio id="audio4" class="song-audio" loop>
+                            <source src="James Arthur - Say You Won't Let Go (Lyrics).mp3">
+                        </audio>
+                    </div>
+
+
+                    <div class="song-item">
+                        <div class="song-detail">
+                            we Can't be friend
+                        </div>
+                        <div class="play-button" onclick="togglePlay('audio5')" data-audio-id="audio5"></div>
+                        <audio id="audio5" class="song-audio" loop>
+                            <source src="we-can-t-be-friends-(wait-for-your-love)-combined.mp3">
+                        </audio>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section3" class="content-section hidden">
+                <div class="img-header">
+                    <h2>Our Picture</h2>
+                </div>
+                <div class="img-container">
+                    <img src="1.jpg" class="same">
+                    <img src="2.jpg" class="same">
+                    <img src="3.jpg" class="same">
+                    <img src="4.jpg" class="same">
+                    <img src="5.jpg" class="same">
+                    <img src="6.png" class="same">
+                </div>
+            </section>
+
+            <section id="section4" class="content-section hidden">
+                <h2>Your Note Here</h2>
+                <div class="less">
+                    <input class="note" type="text" name="username" placeholder="Text Your Feeling Here">
+                    <button class="btn2">Send</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Nav links တွေအားလုံးကို ရယူခြင်း
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            // Content sections တွေအားလုံးကို ရယူခြင်း
+            const sections = document.querySelectorAll('.content-section');
+
+            // Link တစ်ခုချင်းစီအတွက် Event Listener တပ်ဆင်ခြင်း
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault(); // Link ရဲ့ default လုပ်ဆောင်ချက် (စာမျက်နှာ reload ဖြစ်ခြင်း) ကို တားဆီးခြင်း
+
+                    // နှိပ်လိုက်တဲ့ link ရဲ့ data-section attribute ကနေ သက်ဆိုင်ရာ section ID ကို ရယူခြင်း
+                    const targetSectionId = link.getAttribute('data-section');
+
+                    // ၁။ Nav Links တွေကို စီမံခြင်း
+                    // အရင် active ဖြစ်နေတဲ့ link ရဲ့ active class ကို ဖယ်ရှားခြင်း
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    // အခု နှိပ်လိုက်တဲ့ link ကို active class ပြန်ပေးခြင်း
+                    link.classList.add('active');
+
+                    // ၂။ Sections တွေကို စီမံခြင်း
+                    sections.forEach(section => {
+                        // Section ရဲ့ ID နဲ့ နှိပ်လိုက်တဲ့ link ရဲ့ ID တူနေရင်
+                        if (section.id === targetSectionId) {
+                            // hidden class ကို ဖယ်ပြီး ပြသခြင်း
+                            section.classList.remove('hidden');
+                        } else {
+                            // ကျန်တဲ့ section တွေကို hidden class ပေးပြီး ဖျောက်ထားခြင်း
+                            section.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+
+        function toggleText() {
+            var textElement = document.getElementById('hidden-text');
+
+            if (textElement.classList.contains('show')) {
+                // စာသားက ပေါ်နေရင် (ပြန်ဖျောက်ဖို့)
+
+                // ၁။ 'show' class ကို ချက်ချင်း ဖယ်ရှားလိုက်မယ်
+                textElement.classList.remove('show');
+
+                // ၂။ Animation ပြီးမှ display: none ကို ပြန်ထည့်ဖို့ delay ပေးမယ်
+                // (ဒီနေရာမှာ CSS မှာ သတ်မှတ်ထားတဲ့ animation-duration: 0.8s နဲ့ ကိုက်ညီဖို့ လိုအပ်ပါတယ်)
+                setTimeout(function () {
+                    textElement.style.display = 'none';
+                }, 800); // 800 milliseconds = 0.8 စက္ကန့်
+
+            } else {
+                // စာသားက ပုန်းကွယ်နေရင် (ပြသဖို့)
+
+                // ၁။ display: none ကို ချက်ချင်းဖယ်ပြီး နေရာယူစေမယ်
+                textElement.style.display = 'block';
+
+                // ၂။ နေရာယူပြီးတာနဲ့ 'show' class ကို ထည့်ပြီး Animation စတင်မယ်
+                // requestAnimationFrame() ကို သုံးတာက Browser ကို လိုအပ်တဲ့ အချိန်ပေးပြီးမှ show class ကို ထည့်တာကြောင့်
+                // display: block ကနေ opacity: 0 ကို ပြောင်းတဲ့ အခြေအနေကို မှန်ကန်စွာ မှတ်သားနိုင်ပြီး animation စပါလိမ့်မယ်။
+                requestAnimationFrame(function () {
+                    textElement.classList.add('show');
+                });
+            }
+        }
+
+
+
+        var currentPlayingAudio = null;
+        var currentPlayingButton = null;
+
+        function togglePlay(audioId) {
+            var newAudio = document.getElementById(audioId);
+            var newButton = document.querySelector(`[data-audio-id="${audioId}"]`);
+            var newSongItem = newButton.closest('.song-item');
+
+            if (newAudio === currentPlayingAudio) {
+                // တူညီတဲ့ ခလုတ်ကို ထပ်နှိပ်ရင် (Pause လုပ်မယ်)
+                newAudio.pause();
+                currentPlayingAudio = null;
+                currentPlayingButton = null;
+                newButton.classList.remove('pause-state');
+                newSongItem.classList.remove('playing');
+
+            } else {
+                // အခြားသီချင်းကို ဖွင့်ဖို့ (သို့မဟုတ် ပထမဆုံးအကြိမ် ဖွင့်ဖို့)
+
+                // ၁။ ယခင် ဖွင့်နေတဲ့ သီချင်းကို ပိတ်မယ်
+                if (currentPlayingAudio) {
+                    currentPlayingAudio.pause();
+                    // UI ကို update လုပ်မယ်
+                    if (currentPlayingButton) {
+                        currentPlayingButton.classList.remove('pause-state');
+                        currentPlayingButton.closest('.song-item').classList.remove('playing');
+                    }
+                }
+
+                // ၂။ အသစ်ကို ဖွင့်မယ်
+                newAudio.play().catch(error => {
+                    console.error("Audio playback failed:", error);
+                    alert("သီချင်းဖွင့်လို့ မရပါ။ Browser က အလိုအလျောက် ဖွင့်တာကို ပိတ်ထားနိုင်ပါတယ်။");
+                });
+
+                // ၃။ လက်ရှိ ဖွင့်နေတဲ့အဖြစ် မှတ်မယ်
+                currentPlayingAudio = newAudio;
+                currentPlayingButton = newButton;
+
+                // ၄။ UI ကို Play/Pause Icon နဲ့ အရောင်ပြောင်းဖို့ update လုပ်မယ်
+                newButton.classList.add('pause-state');
+                newSongItem.classList.add('playing');
+            }
+        }
+    </script>
+</body>
+
+</html>

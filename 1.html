@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For kzk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h3>Hey, pretty <br> What's magic in the world?</h3>
+        <input type="email" id="securityInput" name="username" class="input" placeholder="Answer Here">
+        <button class="enterbtn" onclick="checkEmail()">Enter</button>
+        <p id="message" class="error-message"></p>
+    </div>
+    <script>
+        const CORRECT_EMAIL = "Khaing Zar Kyi";
+        const TARGET_PAGE = "2.html";
+
+        const inputElement = document.getElementById('securityInput');
+        const messageElement = document.getElementById('message');
+
+        function checkEmail() {
+            const userAttempt = inputElement.value.trim();
+            const correctTarget = CORRECT_EMAIL;
+
+            if (userAttempt === correctTarget) {
+
+                // History ကို ဖြတ်တောက်ပြီး page2.html သို့ Redirect လုပ်ခြင်း
+                // window.location.replace() ကို သုံးသောကြောင့် page2 ကနေ Back Button နှိပ်ရင် index.html ကို ပြန်မလာနိုင်တော့ပါ။
+                window.location.replace(TARGET_PAGE);
+
+            } else {
+                messageElement.textContent = "နာမည် မှားနေပါသည်။ သတ်မှတ်ထားသော နာမည် ကို စစ်ဆေးပါ။";
+            }
+        }
+
+    </script>
+</body>
+
+</html>
